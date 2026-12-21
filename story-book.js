@@ -1,0 +1,147 @@
+/*
+  "Your story": Langhston's drawn book in the top right corner.
+  Clicking it opens his drawing of the open book. Each page of the drawing is a link:
+    left page  "Book a Story"   -> the booking request form
+    right page "See your Story" -> check in (opens the client page with the client's private link)
+  Buttons marked data-open-book="book" skip the drawing and go straight to the booking page.
+  Direct links work too: #your-story, #book-a-story, #see-your-story
+
+  Inside the editing dashboard the book is shown open at the bottom of the page,
+  so every word in it can be clicked and changed like the rest of the site.
+*/
+(function () {
+  var book = document.getElementById("your-story");
+  if (!book) return;
+  var editing = !!window.__EDITOR__;
+  var lastFocus = null;
+
+  if (editing) {
+    document.documentElement.classList.add("is-editing");
+    book.hidden = false;
+    return; // no opening/closing inside the editor
+  }
+
+  var HASH = { cover: "#your-story", book: "#book-a-story", check: "#see-your-story" };
+  function viewFromHash() {
+    for (var k in HASH) if (location.hash === HASH[k]) return k;
+    return null;
+  }
+
+  function show(view, push) {
+    book.setAttribute("data-view", view);
+    var target = view === "cover" ? book.querySelector(".book__cover")
+      : view === "book" ? book.querySelector(".book__page--left input:not([type=hidden]):not([tabindex])")
+      : book.querySelector(".book__page--right input");
+    if (target) target.focus({ preventScroll: true });
+    var spread = book.querySelector(".book__spread");
+    if (spread) spread.scrollTop = 0;
+    if (push && location.hash !== HASH[view]) history.pushState(null, "", HASH[view]);
+  }
+
+  function open(view, push) {
+    if (book.hidden) {
+      lastFocus = document.activeElement;
+      book.hidden = false;
+      document.documentElement.classList.add("book-is-open");
+    }
+    book.setAttribute("data-view", view);
+    requestAnimationFrame(function () {
+      book.classList.add("is-open");
+      show(view, push);
+    });
+  }
+
+  function close(push) {
+    book.classList.remove("is-open");
+    document.documentElement.classList.remove("book-is-open");
+    setTimeout(function () { book.hidden = true; }, prefersReducedMotion() ? 0 : 450);
+    if (push && viewFromHash()) history.pushState(null, "", location.pathname + location.search);
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  function prefersReducedMotion() {
+    return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+
+  document.addEventListener("click", function (e) {
+    var opener = e.target.closest("[data-open-book]");
+    var page = e.target.closest("[data-book-page]");
+    var closer = e.target.closest("[data-close-book]");
+    if (opener) { e.preventDefault(); open(opener.getAttribute("data-open-book") || "cover", true); }
+    else if (page) { e.preventDefault(); show(page.getAttribute("data-book-page"), true); }
+    else if (closer) { e.preventDefault(); close(true); }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !book.hidden) { e.preventDefault(); close(true); }
+    if (e.key === "Tab" && !book.hidden) {
+      var f = Array.prototype.filter.call(
+        book.querySelectorAll("a[href], button, input, select, textarea"),
+        function (n) { return !n.hidden && n.offsetParent !== null; }
+      );
+      if (!f.length) return;
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    }
+  });
+  window.addEventListener("popstate", function () {
+    var v = viewFromHash();
+    if (v && book.hidden) open(v, false);
+    else if (v) show(v, false);
+    else if (!book.hidden) close(false);
+  });
+  if (viewFromHash()) window.addEventListener("load", function () { open(viewFromHash(), false); });
+
+  // ---- Left page: booking request ----
+  var ENQUIRY_URL = "https://admin.shannenlee.ca/.netlify/functions/enquiry";
+  var bookForm = book.querySelector(".book__form");
+  if (bookForm) {
+    bookForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var data = new FormData(bookForm);
+      var body = new URLSearchParams(data).toString();
+      var btn = bookForm.querySelector("button[type=submit]");
+      var label = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "Sending…";
+      // A copy also goes to Shannen's dashboard, so the enquiry lands in her client list.
+      var toDashboard = fetch(ENQUIRY_URL, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body })
+        .then(function (r) { return r.ok || r.status === 429; }, function () { return false; });
+      fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body })
+        .then(function (r) { return r.ok; }, function () { return false; })
+        .then(function (formOk) { return formOk || toDashboard; })
+        .then(function (sent) {
+          if (!sent) throw new Error("not sent");
+          bookForm.innerHTML = '<p class="book__thanks">Thank you. Your story is on my desk, and I\'ll write back within two business days.</p>';
+        })
+        .catch(function () {
+          // If the form service isn't available, open an email instead so nothing is lost.
+          var emailLink = document.querySelector('[data-link-path="contact.email"][href]');
+          var email = emailLink ? emailLink.getAttribute("href").replace(/^mailto:/, "") : "";
+          var lines = ["Name: " + data.get("name"), "Email: " + data.get("email"), "Project: " + data.get("project"), "Timing: " + data.get("timing"), "", data.get("message") || ""];
+          location.href = "mailto:" + email + "?subject=" + encodeURIComponent("Booking my story") + "&body=" + encodeURIComponent(lines.join("\n"));
+          btn.disabled = false;
+          btn.textContent = label;
+        });
+    });
+  }
+
+  // ---- Right page: check in on your story ----
+  var checkForm = book.querySelector("[data-portal-form]");
+  if (checkForm) {
+    checkForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var raw = (checkForm.elements.code.value || "").trim();
+      var err = checkForm.querySelector("[data-portal-error]");
+      var baseEl = book.querySelector("[data-portal-base]");
+      var base = baseEl ? baseEl.getAttribute("href") : "";
+      var url = "";
+      if (/^https?:\/\//i.test(raw) && /#k=/.test(raw)) url = raw;            // whole link pasted
+      else if (/^#?k=/.test(raw) && base) url = base + (raw.charAt(0) === "#" ? raw : "#" + raw);
+      else if (raw.toUpperCase().replace(/[^A-Z0-9]/g, "").length === 12 && base) url = base + "#k=" + raw.toUpperCase().replace(/[^A-Z0-9]/g, ""); // the login code
+      else if (/^[A-Za-z0-9_-]{16,}$/.test(raw) && base) url = base + "#k=" + raw; // an older long code
+      if (!url) { err.hidden = false; return; }
+      err.hidden = true;
+      location.href = url;
+    });
+  }
+})();

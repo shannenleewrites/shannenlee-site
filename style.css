@@ -1,0 +1,281 @@
+/*
+  Shannen Lee · "Day into night"
+  A light, airy opening around her photo and your handwriting,
+  then the page turns to night from the big headline down.
+
+  Colours and fonts live here at the top, so they're easy to change in one place.
+*/
+:root {
+  --ivory: #f3efe8;
+  --ink: #0e0d0c;
+  --night: #0c0b0a;
+  --taupe: #8b7d6b;        /* small labels on the light part */
+  --taupe-night: #a89a86;  /* small labels on the dark part */
+  --line-day: #d6cdbf;
+  --line-night: #3a3632;
+  --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --sans: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --page: 1200px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+html.is-loading body { visibility: hidden; }
+html.book-is-open { overflow: hidden; }
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--ivory);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-align: center;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+[data-multiline], .prose { white-space: pre-line; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+
+/* Small tracked capitals, used for labels everywhere */
+.kicker, .nav, .availability, .button, .book__form label, .book__checkin label, .sample__type, .quote figcaption {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+.kicker { margin: 0 0 18px; color: var(--taupe-night); }
+
+/* Buttons: square corners, quiet capitals */
+.button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 52px; padding: 0 36px;
+  background: var(--ink); color: var(--ivory);
+  border: 1px solid var(--ink);
+  text-decoration: none; cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.button:hover { background: transparent; color: var(--ink); }
+.button--outline { background: transparent; color: var(--ink); }
+.button--outline:hover { background: var(--ink); color: var(--ivory); }
+.button--light { background: var(--ivory); color: var(--night); border-color: var(--ivory); }
+.button--light:hover { background: transparent; color: var(--ivory); }
+.button--outline-light { background: transparent; color: var(--ivory); border-color: var(--ivory); }
+.button--outline-light:hover { background: var(--ivory); color: var(--night); }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+/* ================= DAY ================= */
+.day { background: var(--ivory); color: var(--ink); padding-bottom: 110px; }
+.day .kicker { color: var(--taupe); }
+
+.nav {
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  max-width: var(--page); margin: 0 auto; padding: 34px 40px 0;
+}
+.nav__links { display: flex; gap: 34px; }
+.nav__links a, .nav__brand { text-decoration: none; }
+.nav__links a:hover { text-decoration: underline; text-underline-offset: 6px; }
+.nav__brand { font-family: var(--serif); font-size: 26px; font-weight: 400; letter-spacing: 0.34em; padding-left: 0.34em; }
+.nav__story { justify-self: end; }
+.story-button {
+  display: inline-flex; flex-direction: column; align-items: center; gap: 4px;
+  text-decoration: none; padding: 6px 8px;
+}
+.story-button img { width: 78px; height: auto; transition: transform .35s ease; transform-origin: 30% 100%; }
+.story-button:hover img, .story-button:focus-visible img { transform: translateY(-3px) rotate(-5deg); }
+
+.hero { max-width: var(--page); margin: 0 auto; padding: 60px 24px 0; }
+.hero__figure {
+  position: relative;
+  width: min(520px, 78vw);
+  margin: 0 auto calc(min(520px, 78vw) * 0.48);
+}
+.hero__photo {
+  width: 100%; height: auto; aspect-ratio: 520 / 680; object-fit: cover;
+  border-radius: 999px 999px 0 0;
+  filter: grayscale(1) contrast(1.06);
+}
+/* Your handwriting: only the big S loop crosses the photo, so "hannen" stays easy to read */
+.hero__name { position: absolute; left: -9.6%; top: 90%; width: 119%; height: auto; pointer-events: none; }
+.hero__tagline { margin: 0 auto; max-width: 820px; font-family: var(--serif); font-style: italic; font-weight: 300; font-size: clamp(30px, 4.2vw, 48px); line-height: 1.12; }
+.hero__actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 18px 28px; margin-top: 44px; }
+.availability { margin: 0; color: var(--taupe); }
+
+/* ================= NIGHT ================= */
+.night { background: var(--night); color: var(--ivory); }
+.statement { max-width: 1100px; margin: 0 auto; padding: 130px 24px 120px; }
+.statement__headline { margin: 0; font-family: var(--serif); font-weight: 500; font-size: clamp(54px, 9.4vw, 128px); line-height: 0.96; letter-spacing: -0.02em; }
+.statement__intro { margin: 40px auto 0; max-width: 620px; color: #d9d1c5; font-size: 18px; }
+
+.phrases { margin-top: 110px; }
+.phrase { margin: 0; font-family: var(--serif); font-weight: 500; font-size: clamp(46px, 6.6vw, 92px); line-height: 1.05; }
+.phrase:nth-of-type(even) { font-style: italic; font-weight: 300; }
+.phrase:last-of-type { font-size: clamp(32px, 4.6vw, 64px); }
+.phrase + .phrase::before { content: "◆"; display: block; margin: 30px 0; font-family: var(--sans); font-style: normal; font-size: 13px; color: var(--taupe-night); }
+
+.section { max-width: 920px; margin: 0 auto; padding: 0 24px 130px; }
+.section__title { margin: 0 0 30px; font-family: var(--serif); font-weight: 500; font-size: clamp(38px, 5vw, 64px); line-height: 1.04; }
+.section__intro { margin: -6px auto 30px; max-width: 560px; color: #d9d1c5; }
+.prose { margin: 0 auto; max-width: 620px; text-align: left; color: #e4ddd2; font-size: 18px; }
+
+.services { border-top: 1px solid var(--line-night); max-width: 700px; margin: 0 auto; }
+.service { padding: 30px 0; border-bottom: 1px solid var(--line-night); }
+.service h3 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(36px, 4.6vw, 58px); line-height: 1; }
+.service p { margin: 12px auto 0; max-width: 520px; font-family: var(--serif); font-style: italic; font-size: 21px; color: var(--taupe-night); }
+
+.samples { display: grid; gap: 54px; max-width: 760px; margin: 0 auto; }
+.sample__type { margin: 0 0 8px; color: var(--taupe-night); }
+.sample h3 { margin: 0; font-family: var(--serif); font-weight: 500; font-size: 32px; line-height: 1.1; }
+.sample__excerpt { margin: 14px auto 0; max-width: 620px; font-family: var(--serif); font-style: italic; font-weight: 300; font-size: 26px; line-height: 1.3; color: #e4ddd2; }
+.sample__link { display: inline-block; margin-top: 12px; font-size: 13px; letter-spacing: .12em; text-underline-offset: 5px; }
+
+/* Kind words: an ivory band, the one light moment in the night */
+.quotes { background: var(--ivory); color: var(--ink); padding: 120px 24px; }
+.quotes .kicker { color: var(--taupe); }
+.quotes__list { display: grid; gap: 70px; max-width: 960px; margin: 0 auto; }
+.quote { margin: 0; }
+.quote blockquote { margin: 0; font-family: var(--serif); font-style: italic; font-weight: 300; font-size: clamp(30px, 4.4vw, 60px); line-height: 1.12; }
+.quote blockquote::before { content: "\201C"; }
+.quote blockquote::after { content: "\201D"; }
+.quote figcaption { margin-top: 26px; color: var(--taupe); }
+.quote__business::before { content: " — "; }
+/* Hide the band until Shannen adds her first testimonial (it always shows in the editor) */
+html:not(.is-editing) .quotes:not(:has([data-scope])) { display: none; }
+
+.contact { padding-top: 130px; }
+.contact__title { margin: 0; font-family: var(--serif); font-weight: 500; font-size: clamp(56px, 8.6vw, 110px); line-height: 0.95; }
+.contact__body { margin: 30px auto 0; max-width: 560px; color: #d9d1c5; font-size: 18px; }
+.contact__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 40px; }
+.contact__email { margin: 26px 0 0; font-size: 15px; letter-spacing: .06em; }
+.contact__email a { color: var(--taupe-night); text-underline-offset: 5px; }
+
+.footer { padding: 40px 24px 70px; border-top: 1px solid var(--line-night); }
+.footer__name { width: 220px; height: auto; margin: 0 auto; }
+.footer p { margin: 14px 0 0; font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--taupe-night); }
+
+/* ================= YOUR STORY: the book ================= */
+.book { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 24px; perspective: 2200px; }
+.book[hidden] { display: none; }
+.book__backdrop { position: absolute; inset: 0; background: rgba(12, 11, 10, .84); opacity: 0; transition: opacity .45s ease; }
+.book.is-open .book__backdrop { opacity: 1; }
+.book__spread {
+  position: relative; display: grid; grid-template-columns: 1fr 1fr;
+  width: min(1080px, 100%); max-height: calc(100vh - 48px); overflow: auto;
+  background: var(--ivory); color: var(--ink); text-align: left;
+  box-shadow: 0 40px 90px rgba(0, 0, 0, .55);
+  transform: rotateX(8deg) scale(.94); opacity: 0;
+  transition: transform .5s cubic-bezier(.2,.8,.2,1), opacity .4s ease;
+}
+.book.is-open .book__spread { transform: none; opacity: 1; }
+/* the gutter: a soft fold down the middle */
+.book__spread::before {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 60px; transform: translateX(-50%);
+  background: linear-gradient(to right, rgba(0,0,0,0), rgba(0,0,0,.10) 45%, rgba(0,0,0,.16) 50%, rgba(0,0,0,.10) 55%, rgba(0,0,0,0));
+  pointer-events: none;
+}
+.book__page { position: relative; padding: 64px 60px 70px; }
+.book__page--left { transform-origin: right center; }
+.book__page--right { transform-origin: left center; }
+.book:not(.is-open) .book__page--left { transform: rotateY(18deg); }
+.book:not(.is-open) .book__page--right { transform: rotateY(-18deg); }
+.book__page { transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+.book .kicker { color: var(--taupe); }
+.book__title { margin: 0; font-family: var(--serif); font-weight: 500; font-size: clamp(36px, 4vw, 52px); line-height: 1; }
+.book__page--right .book__title { font-style: italic; font-weight: 400; }
+.book__intro { margin: 18px 0 0; font-size: 16px; color: #3b3632; }
+.book .availability { margin-top: 14px; }
+.book__form, .book__checkin { display: grid; gap: 18px; margin-top: 30px; }
+.book__form label, .book__checkin label { display: grid; gap: 6px; letter-spacing: .26em; }
+.book input, .book select, .book textarea {
+  width: 100%; border: 0; border-bottom: 1px solid var(--ink); background: transparent;
+  padding: 8px 0; font: 17px/1.4 var(--sans); letter-spacing: 0; text-transform: none; color: var(--ink); border-radius: 0;
+}
+.book textarea { resize: vertical; }
+.book input:focus, .book select:focus, .book textarea:focus { outline: none; border-bottom-width: 2px; }
+.book .button { justify-self: start; margin-top: 6px; }
+.book__error { margin: 0; color: #8a2a24; font-size: 14px; }
+.book__small { margin: 26px 0 0; font-size: 14px; color: var(--taupe); }
+.book__thanks { font-family: var(--serif); font-style: italic; font-size: 28px; line-height: 1.2; }
+.book__portal { display: none !important; }
+.book__folio { position: absolute; bottom: 22px; left: 0; right: 0; margin: 0; text-align: center; font-family: var(--serif); font-style: italic; color: var(--taupe); }
+.book__close {
+  position: absolute; top: 10px; right: 14px; z-index: 2; width: 44px; height: 44px;
+  border: 0; background: none; font: 300 34px/1 var(--serif); color: var(--ink); cursor: pointer;
+}
+
+/* --- Langhston's drawn book: the first thing you see when it opens --- */
+.book__cover {
+  position: relative; width: min(980px, 100%, 140vh); text-align: center; outline: none;
+  transform: scale(.86) rotate(-3deg); opacity: 0;
+  transition: transform .6s cubic-bezier(.2,.9,.25,1.15), opacity .35s ease;
+}
+.book.is-open .book__cover { transform: none; opacity: 1; }
+.book__drawing { position: relative; filter: drop-shadow(0 30px 50px rgba(0,0,0,.5)); }
+.book__drawing img { width: 100%; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+.book__hotspot { position: absolute; top: 12%; bottom: 7%; border-radius: 6px 6px 14px 14px; cursor: pointer; }
+.book__hotspot--left { left: 9%; right: 51%; transform-origin: right center; }
+.book__hotspot--right { left: 50.5%; right: 10%; transform-origin: left center; }
+/* a soft wash over the page you are pointing at, like light falling on it */
+.book__hotspot::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  background: radial-gradient(ellipse at 50% 55%, rgba(176,150,110,.28), rgba(176,150,110,0) 72%);
+  mix-blend-mode: multiply; opacity: 0; transition: opacity .3s ease;
+}
+.book__hotspot:hover::after, .book__hotspot:focus-visible::after { opacity: 1; }
+.book__hotspot:focus-visible { outline: 2px dashed var(--ivory); outline-offset: 6px; }
+.book__drawing:has(.book__hotspot--left:hover) img { transform: rotate(-1.2deg) translateY(-4px); }
+.book__drawing:has(.book__hotspot--right:hover) img { transform: rotate(1.2deg) translateY(-4px); }
+.book__close--cover { top: -60px; right: 0; color: var(--ivory); font-size: 44px; }
+
+/* which part of the book is showing */
+.book[data-view="cover"] .book__spread { display: none; }
+.book:not([data-view="cover"]) .book__cover { display: none; }
+.book[data-view="book"] .book__spread, .book[data-view="check"] .book__spread { grid-template-columns: 1fr; width: min(640px, 100%); }
+.book[data-view="book"] .book__spread::before, .book[data-view="check"] .book__spread::before { display: none; }
+.book[data-view="book"] .book__page--right, .book[data-view="check"] .book__page--left { display: none; }
+.book__back {
+  position: absolute; top: 20px; left: 26px; z-index: 2; border: 0; background: none; cursor: pointer; padding: 6px 0;
+  font: 400 11px/1 var(--sans); letter-spacing: .26em; text-transform: uppercase; color: var(--taupe);
+}
+.book__back:hover { color: var(--ink); }
+
+/* In the editing dashboard the book sits open at the bottom of the page */
+html.is-editing .book { position: static; display: block; padding: 60px 24px 90px; background: var(--night); perspective: none; }
+html.is-editing .book__backdrop, html.is-editing .book__close, html.is-editing .book__back, html.is-editing .book__cover { display: none; }
+html.is-editing .book .book__spread { display: grid; grid-template-columns: 1fr 1fr; width: min(1080px, 100%); }
+html.is-editing .book .book__page { display: block; }
+html.is-editing .book__spread { transform: none; opacity: 1; max-height: none; margin: 0 auto; }
+html.is-editing .book__page { transform: none !important; }
+html.is-editing .book__portal { display: inline-block !important; font-size: 13px; }
+
+/* ================= PHONES ================= */
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  .nav { grid-template-columns: 1fr auto; padding: 18px 18px 0; }
+  .nav__links { display: none; }
+  .nav__brand { justify-self: start; font-size: 19px; letter-spacing: .28em; padding-left: 0; }
+  .story-button img { width: 56px; }
+  .hero { padding-top: 30px; }
+  .day { padding-bottom: 70px; }
+  .hero__actions { flex-direction: column; margin-top: 30px; }
+  .hero__actions .button { width: 100%; }
+  .statement { padding: 80px 20px 80px; }
+  .phrases { margin-top: 70px; }
+  .phrase + .phrase::before { margin: 18px 0; }
+  .section { padding: 0 20px 90px; }
+  .contact { padding-top: 90px; }
+  .contact__actions .button { width: 100%; }
+  .quotes { padding: 80px 20px; }
+  .book { padding: 0; place-items: stretch; }
+  .book[data-view="cover"] { place-items: center; padding: 70px 10px 24px; }
+  .book__close--cover { top: -58px; right: 4px; }
+  .book__spread { grid-template-columns: 1fr; max-height: 100vh; height: 100%; }
+  .book__spread::before { display: none; }
+  .book__page { padding: 74px 22px 60px; }
+  .book__page--right { border-top: 1px solid var(--line-day); }
+  .book__page--left, .book__page--right { transform: none !important; }
+  .book .button { justify-self: stretch; }
+}

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en" class="is-loading">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shannen Lee · Copywriter</title>
+  <meta name="description" content="Freelance copywriter." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ============ DAY: the light opening ============ -->
+  <div class="day">
+    <nav class="nav" aria-label="Main">
+      <div class="nav__links">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#samples">Writing</a>
+      </div>
+      <a class="nav__brand" href="#top" data-field="hero.name"></a>
+      <div class="nav__story">
+        <a class="story-button" href="#your-story" data-open-book aria-label="Your story: book a project or check in on yours">
+          <img src="images/your-story-closed.png" alt="" width="240" height="208" />
+          <span class="visually-hidden" data-field="story.buttonLabel"></span>
+        </a>
+      </div>
+    </nav>
+
+    <header class="hero" id="top">
+      <figure class="hero__figure">
+        <img class="hero__photo" src="images/shannen.jpg" alt="Shannen Lee, smiling" width="750" height="940" />
+        <img class="hero__name" src="images/name-ink.png" alt="Shannen" width="1100" height="599" />
+      </figure>
+      <p class="kicker" data-field="hero.kicker" data-hide-if-empty></p>
+      <p class="hero__tagline" data-field="hero.tagline" data-hide-if-empty></p>
+      <div class="hero__actions">
+        <a class="button button--outline" href="#book-a-story" data-open-book="book" data-field="hero.button"></a>
+        <p class="availability" data-field="availability.text" data-hide-if-empty></p>
+      </div>
+    </header>
+  </div>
+
+  <!-- ============ NIGHT: everything after the opening ============ -->
+  <main class="night">
+    <section class="statement">
+      <h1 class="statement__headline" data-field="hero.headline"></h1>
+      <p class="statement__intro" data-field="hero.intro" data-multiline data-hide-if-empty></p>
+      <div class="phrases" data-list="phrases.items" data-item-label="phrase">
+        <template>
+          <p class="phrase" data-field="text"></p>
+        </template>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <h2 class="section__title" data-field="about.title"></h2>
+      <p class="prose" data-field="about.body" data-multiline></p>
+    </section>
+
+    <section class="section" id="services">
+      <p class="kicker" data-field="services.title"></p>
+      <p class="section__intro" data-field="services.intro" data-hide-if-empty></p>
+      <div class="services" data-list="services.items" data-item-label="service">
+        <template>
+          <article class="service">
+            <h3 data-field="name"></h3>
+            <p data-field="description" data-multiline></p>
+          </article>
+        </template>
+      </div>
+    </section>
+
+    <section class="section" id="samples">
+      <p class="kicker" data-field="samples.title"></p>
+      <p class="section__intro" data-field="samples.intro" data-hide-if-empty></p>
+      <div class="samples" data-list="samples.items" data-item-label="writing sample">
+        <template>
+          <article class="sample">
+            <p class="sample__type" data-field="type" data-hide-if-empty></p>
+            <h3 data-field="title"></h3>
+            <p class="sample__excerpt" data-field="excerpt" data-multiline></p>
+            <a class="sample__link" data-link="link" target="_blank" rel="noopener">Read the full piece</a>
+          </article>
+        </template>
+      </div>
+    </section>
+
+    <section class="quotes" id="kind-words">
+      <p class="kicker" data-field="testimonials.title"></p>
+      <div class="quotes__list" data-list="testimonials.items" data-item-label="kind word">
+        <template>
+          <figure class="quote">
+            <blockquote data-field="quote" data-multiline></blockquote>
+            <figcaption><span data-field="name"></span><span class="quote__business" data-field="business" data-hide-if-empty></span></figcaption>
+          </figure>
+        </template>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <h2 class="contact__title" data-field="contact.title"></h2>
+      <p class="contact__body" data-field="contact.body" data-multiline></p>
+      <div class="contact__actions">
+        <a class="button button--light" href="#book-a-story" data-open-book="book" data-field="contact.bookButton"></a>
+        <a class="button button--outline-light" data-link="contact.email" data-link-prefix="mailto:" data-field="contact.button"></a>
+      </div>
+      <p class="contact__email"><a data-link="contact.email" data-link-prefix="mailto:" data-field="contact.email"></a></p>
+    </section>
+
+    <footer class="footer">
+      <img class="footer__name" src="images/name-cream.png" alt="Shannen" width="1100" height="599" />
+      <p data-field="footer.text"></p>
+    </footer>
+  </main>
+
+  <!-- ============ YOUR STORY: the book that opens ============ -->
+  <div class="book" id="your-story" role="dialog" aria-modal="true" aria-labelledby="book-left-title" hidden>
+    <div class="book__backdrop" data-close-book></div>
+    <!-- The drawn book: each page is a link -->
+    <div class="book__cover" tabindex="-1">
+      <button class="book__close book__close--cover" type="button" data-close-book aria-label="Close the book">×</button>
+      <div class="book__drawing">
+        <img src="images/your-story-open.png" alt="" width="1400" height="827" />
+        <a class="book__hotspot book__hotspot--left" href="#book-a-story" data-book-page="book"><span class="visually-hidden" data-field="story.bookTitle"></span></a>
+        <a class="book__hotspot book__hotspot--right" href="#see-your-story" data-book-page="check"><span class="visually-hidden" data-field="story.checkTitle"></span></a>
+      </div>
+    </div>
+
+    <div class="book__spread">
+      <button class="book__close" type="button" data-close-book aria-label="Close the book">×</button>
+      <button class="book__back" type="button" data-book-page="cover">← Back to the book</button>
+
+      <section class="book__page book__page--left" aria-labelledby="book-left-title">
+        <p class="kicker" data-field="story.bookKicker" data-hide-if-empty></p>
+        <h2 class="book__title" id="book-left-title" data-field="story.bookTitle"></h2>
+        <p class="book__intro" data-field="story.bookIntro" data-multiline data-hide-if-empty></p>
+        <p class="availability" data-field="availability.text" data-hide-if-empty></p>
+        <form class="book__form" name="book-your-story" method="POST" data-netlify="true" netlify-honeypot="company-website">
+          <input type="hidden" name="form-name" value="book-your-story" />
+          <p class="visually-hidden"><label>Leave this empty <input name="company-website" tabindex="-1" autocomplete="off" /></label></p>
+          <label>Your name<input type="text" name="name" autocomplete="name" required /></label>
+          <label>Email<input type="email" name="email" autocomplete="email" required /></label>
+          <label>What shall we write?
+            <select name="project">
+              <option>Website words</option>
+              <option>Emails &amp; newsletters</option>
+              <option>Brand voice</option>
+              <option>Editing &amp; polish</option>
+              <option>Something else</option>
+            </select>
+          </label>
+          <label>When would you like it?<input type="text" name="timing" placeholder="A date, a month, or 'whenever'" /></label>
+          <label>Tell me the story so far<textarea name="message" rows="3"></textarea></label>
+          <button class="button" type="submit" data-field="story.bookSend"></button>
+        </form>
+        <p class="book__folio">i.</p>
+      </section>
+
+      <section class="book__page book__page--right" aria-labelledby="book-right-title">
+        <p class="kicker" data-field="story.checkKicker" data-hide-if-empty></p>
+        <h2 class="book__title" id="book-right-title" data-field="story.checkTitle"></h2>
+        <p class="book__intro" data-field="story.checkIntro" data-multiline data-hide-if-empty></p>
+        <form class="book__checkin" data-portal-form>
+          <label>Your login code<input type="text" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX" required /></label>
+          <button class="button" type="submit" data-field="story.checkButton"></button>
+          <p class="book__error" data-portal-error hidden>That doesn't look quite right. Your code is 12 letters and numbers, from Shannen's email.</p>
+        </form>
+        <p class="book__small" data-field="story.checkHelp" data-multiline data-hide-if-empty></p>
+        <a class="book__portal" data-link="story.portalUrl" data-portal-base hidden aria-hidden="true" tabindex="-1">portal</a>
+        <p class="book__folio">ii.</p>
+      </section>
+    </div>
+  </div>
+
+  <noscript><p class="section">Please turn on JavaScript to see this page.</p></noscript>
+  <script src="site.js"></script>
+  <script src="story-book.js"></script>
+</body>
+</html>
