@@ -92,7 +92,6 @@
   if (viewFromHash()) window.addEventListener("load", function () { open(viewFromHash(), false); });
 
   // ---- Left page: booking request ----
-  var ENQUIRY_URL = "https://admin.shannenlee.ca/.netlify/functions/enquiry";
   var bookForm = book.querySelector(".book__form");
   if (bookForm) {
     bookForm.addEventListener("submit", function (e) {
@@ -103,14 +102,9 @@
       var label = btn.textContent;
       btn.disabled = true;
       btn.textContent = "Sending…";
-      // A copy also goes to Shannen's dashboard, so the enquiry lands in her client list.
-      var toDashboard = fetch(ENQUIRY_URL, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body })
-        .then(function (r) { return r.ok || r.status === 429; }, function () { return false; });
       fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body })
-        .then(function (r) { return r.ok; }, function () { return false; })
-        .then(function (formOk) { return formOk || toDashboard; })
-        .then(function (sent) {
-          if (!sent) throw new Error("not sent");
+        .then(function (r) {
+          if (!r.ok) throw new Error("not sent");
           bookForm.innerHTML = '<p class="book__thanks">Thank you. Your story is on my desk, and I\'ll write back within two business days.</p>';
         })
         .catch(function () {
@@ -137,8 +131,7 @@
       var url = "";
       if (/^https?:\/\//i.test(raw) && /#k=/.test(raw)) url = raw;            // whole link pasted
       else if (/^#?k=/.test(raw) && base) url = base + (raw.charAt(0) === "#" ? raw : "#" + raw);
-      else if (raw.toUpperCase().replace(/[^A-Z0-9]/g, "").length === 12 && base) url = base + "#k=" + raw.toUpperCase().replace(/[^A-Z0-9]/g, ""); // the login code
-      else if (/^[A-Za-z0-9_-]{16,}$/.test(raw) && base) url = base + "#k=" + raw; // an older long code
+      else if (/^[A-Za-z0-9_-]{16,}$/.test(raw) && base) url = base + "#k=" + raw; // just the code
       if (!url) { err.hidden = false; return; }
       err.hidden = true;
       location.href = url;

@@ -96,12 +96,13 @@
     "bookSend": "Send my story",
     "checkKicker": "Page two",
     "checkTitle": "See your story",
-    "checkIntro": "Already working together? Enter the login code from my email to see where your project is, find your drafts, and tell me what you think.",
+    "checkIntro": "Already working together? Paste the private link from my email to see where your project is, find your files, and say yes to the next step.",
     "checkButton": "Open my story",
-    "checkHelp": "Lost your code? Email me and I'll send it again.",
+    "checkHelp": "Lost your link? Email me and I'll send it again.",
     "portalUrl": "https://admin.shannenlee.ca/portal/"
   },
   "footer": {
-    "text": "© Shannen Lee · Copywriter"
+    "text": "© Shannen Lee · Copywriter",
+    "loginUrl": "https://admin.shannenlee.ca/"
   }
 }

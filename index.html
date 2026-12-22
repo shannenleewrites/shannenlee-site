@@ -112,6 +112,9 @@
     <footer class="footer">
       <img class="footer__name" src="images/name-cream.png" alt="Shannen" width="1100" height="599" />
       <p data-field="footer.text"></p>
+      <a class="footer__login" data-link="footer.loginUrl" href="https://admin.shannenlee.ca/" aria-label="Shan login">
+        <img src="images/login-heart.png" alt="" width="240" height="274" />
+      </a>
     </footer>
   </main>
 
@@ -163,9 +166,9 @@
         <h2 class="book__title" id="book-right-title" data-field="story.checkTitle"></h2>
         <p class="book__intro" data-field="story.checkIntro" data-multiline data-hide-if-empty></p>
         <form class="book__checkin" data-portal-form>
-          <label>Your login code<input type="text" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX" required /></label>
+          <label>Your private story link or code<input type="text" name="code" autocomplete="off" required /></label>
           <button class="button" type="submit" data-field="story.checkButton"></button>
-          <p class="book__error" data-portal-error hidden>That doesn't look quite right. Your code is 12 letters and numbers, from Shannen's email.</p>
+          <p class="book__error" data-portal-error hidden>That doesn't look quite right. Paste the whole link from Shannen's email.</p>
         </form>
         <p class="book__small" data-field="story.checkHelp" data-multiline data-hide-if-empty></p>
         <a class="book__portal" data-link="story.portalUrl" data-portal-base hidden aria-hidden="true" tabindex="-1">portal</a>
