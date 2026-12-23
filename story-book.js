@@ -10,6 +10,15 @@
   so every word in it can be clicked and changed like the rest of the site.
 */
 (function () {
+  // Shan's login heart: after Christmas it blends into the page until pointed at.
+  var heart = document.querySelector(".login-heart");
+  if (heart && !window.__EDITOR__) {
+    var from = Date.parse(heart.getAttribute("data-hide-from") || "");
+    if (!isNaN(from) && Date.now() >= from) heart.classList.add("is-quiet");
+  }
+})();
+
+(function () {
   var book = document.getElementById("your-story");
   if (!book) return;
   var editing = !!window.__EDITOR__;

@@ -79,7 +79,13 @@ a { color: inherit; }
 .nav__links a, .nav__brand { text-decoration: none; }
 .nav__links a:hover { text-decoration: underline; text-underline-offset: 6px; }
 .nav__brand { font-family: var(--serif); font-size: 26px; font-weight: 400; letter-spacing: 0.34em; padding-left: 0.34em; }
-.nav__story { justify-self: end; }
+.nav__story { justify-self: end; display: flex; align-items: center; gap: 18px; }
+/* Shan's login heart: same height as the book. From Dec 26 it hides until pointed at (or tabbed to). */
+.login-heart { display: block; padding: 6px 4px; }
+.login-heart img { height: 68px; width: auto; transition: opacity .35s ease, transform .35s ease; }
+.login-heart:hover img, .login-heart:focus-visible img { transform: translateY(-3px) rotate(4deg); }
+.login-heart.is-quiet img { opacity: 0; }
+.login-heart.is-quiet:hover img, .login-heart.is-quiet:focus-visible img { opacity: 1; }
 .story-button {
   display: inline-flex; flex-direction: column; align-items: center; gap: 4px;
   text-decoration: none; padding: 6px 8px;
@@ -96,7 +102,7 @@ a { color: inherit; }
 .hero__photo {
   width: 100%; height: auto; aspect-ratio: 520 / 680; object-fit: cover;
   border-radius: 999px 999px 0 0;
-  filter: grayscale(1) contrast(1.06);
+  
 }
 /* Your handwriting: only the big S loop crosses the photo, so "hannen" stays easy to read */
 .hero__name { position: absolute; left: -9.6%; top: 90%; width: 119%; height: auto; pointer-events: none; }
@@ -154,9 +160,6 @@ html:not(.is-editing) .quotes:not(:has([data-scope])) { display: none; }
 
 .footer { padding: 40px 24px 70px; border-top: 1px solid var(--line-night); }
 .footer__name { width: 220px; height: auto; margin: 0 auto; }
-.footer__login { display: block; width: 100px; margin: 34px auto 0; opacity: .8; transition: opacity .3s ease, transform .4s ease; }
-.footer__login:hover, .footer__login:focus-visible { opacity: 1; transform: scale(1.08) rotate(-4deg); }
-.footer__login img { width: 100%; height: auto; }
 .footer p { margin: 14px 0 0; font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--taupe-night); }
 
 /* ================= YOUR STORY: the book ================= */
@@ -261,6 +264,8 @@ html.is-editing .book__portal { display: inline-block !important; font-size: 13p
   .nav__links { display: none; }
   .nav__brand { justify-self: start; font-size: 19px; letter-spacing: .28em; padding-left: 0; }
   .story-button img { width: 56px; }
+  .login-heart img { height: 48px; }
+  .nav__story { gap: 10px; }
   .hero { padding-top: 30px; }
   .day { padding-bottom: 70px; }
   .hero__actions { flex-direction: column; margin-top: 30px; }

@@ -102,7 +102,9 @@
     "portalUrl": "https://admin.shannenlee.ca/portal/"
   },
   "footer": {
-    "text": "© Shannen Lee · Copywriter",
-    "loginUrl": "https://admin.shannenlee.ca/"
+    "text": "© Shannen Lee · Copywriter"
+  },
+  "login": {
+    "url": "https://admin.shannenlee.ca/"
   }
 }
