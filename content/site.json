@@ -5,88 +5,88 @@
   },
   "hero": {
     "name": "Shannen Lee",
-    "kicker": "Copywriter · Vancouver",
-    "tagline": "You bring the idea. I'll find the words.",
-    "button": "Book your story",
-    "headline": "Words that sound like you, on your best day.",
-    "intro": "I'm a freelance copywriter who helps small businesses say what they mean: clearly, warmly, and without the fluff."
+    "kicker": "Your smile makes me dream · Your laugh makes me smile",
+    "tagline": "I hope this brings you joy",
+    "button": "You are a treasure",
+    "headline": "How can I describe how much I love you?",
+    "intro": "Like the feeling of wanting to squish a puppy because it's too cute, but different. Something constantly bubbling behind my consciousness, spilling over when I see you smile at something stupid I do"
   },
   "availability": {
-    "text": "Booking new projects for March"
+    "text": "And you are treasured"
   },
   "phrases": {
     "items": [
       {
-        "text": "Less fluff."
+        "text": "Or welling up"
       },
       {
-        "text": "More you."
+        "text": "As you stand, cook, talk, joke"
       },
       {
-        "text": "Every word earns its place."
+        "text": "There's a soft part of my heart that never existed before that's just for you"
       }
     ]
   },
   "about": {
-    "title": "Hi, I'm Shannen.",
-    "body": "I've always been the friend people text when they need to get the wording just right: the tricky email, the wedding toast, the bio that doesn't sound like a robot wrote it.\n\nNow I do it for businesses. I listen first, ask a lot of questions, and write copy that feels like a conversation with someone who gets it. No jargon, no filler, just words that earn their place.\n\nWhen I'm not writing, I'm a certified makeup artist, which mostly means I notice the details. Good copy is the same: small choices that make everything feel finished."
+    "title": "I love you, Shannen.",
+    "body": "I wanted to use this website to say that. But also so you can use it for whatever you want. I tried to make it useful still if you change your mind on what you want to do, because there are so many things you can do and do well."
   },
   "services": {
-    "title": "How I can help",
-    "intro": "Every project starts with a short chat about who you are and who you're talking to.",
+    "title": "I called you a treasure and I still mean it",
+    "intro": "My own heart still swells when you hug me",
     "items": [
       {
-        "name": "Website copy",
-        "description": "Homepages, about pages, and service pages that tell visitors exactly why you're the right choice."
+        "name": "My eyes love your face",
+        "description": "Living with you is like a constant buffet of hottie for my happy eyes"
       },
       {
-        "name": "Email & newsletters",
-        "description": "Welcome sequences and regular newsletters people actually look forward to opening."
+        "name": "My hands love yours",
+        "description": "Remember the first time we held hands on the ice at Robson?"
       },
       {
-        "name": "Brand voice",
-        "description": "A simple guide to how your business sounds, so everything you write feels like you."
+        "name": "My lips love yours",
+        "description": "You somehow get better at kissing every year."
       },
       {
-        "name": "Editing & polish",
-        "description": "Already have a draft? I'll tighten it, smooth it, and make it shine."
+        "name": "My eyes love your butt also",
+        "description": "And your legs and hips and body and sparkling eyes."
       }
     ]
   },
   "samples": {
-    "title": "Selected writing",
-    "intro": "A few pieces I'm proud of.",
+    "title": "Some things I remember",
+    "intro": "Some memories I love",
     "items": [
       {
-        "title": "A homepage for a neighbourhood bakery",
-        "type": "Website copy",
-        "excerpt": "\"Baked before sunrise, gone by lunch. Come early, stay for a second coffee.\"",
+        "title": "You were wearing a comfy sweater",
+        "type": "That first hug",
+        "excerpt": "I told my friends about that hug.",
         "link": ""
       },
       {
-        "title": "Welcome email for a yoga studio",
-        "type": "Email",
-        "excerpt": "\"You don't need to touch your toes. You just need to show up. We'll take it from there.\"",
+        "title": "You were afraid of the ducks",
+        "type": "That first kiss",
+        "excerpt": "You sly tease!",
         "link": ""
       },
       {
-        "title": "About page for a family-run law firm",
-        "type": "Website copy",
-        "excerpt": "\"Three generations, one promise: we'll explain everything in plain English.\"",
+        "title": "Lying together on my bed",
+        "type": "That first \"I love you\"",
+        "excerpt": "You said it back confidently. You already knew",
         "link": ""
       }
     ]
   },
   "testimonials": {
-    "title": "Kind words",
+    "title": "So here's a website that's a card for you. ANd a gift.",
     "items": []
   },
   "contact": {
-    "title": "Let's talk",
-    "body": "Tell me a little about your project and I'll get back to you within two business days.",
+    "title": "You can change these words",
+    "body": "I've made sure this version of the website will always be saved.",
     "email": "hello@shannenlee.ca",
-    "button": "Email me",
-    "bookButton": "Book your story"
+    "button": "Love you",
+    "bookButton": "and I will always"
   },
   "story": {
     "buttonLabel": "Your story",
