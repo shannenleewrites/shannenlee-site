@@ -1,5 +1,5 @@
 /*
-  "Your story": Langhston's drawn book in the top right corner.
+  "Your story": Jordan's drawn book in the top right corner.
   Clicking it opens his drawing of the open book. Each page of the drawing is a link:
     left page  "Book a Story"   -> the booking request form
     right page "See your Story" -> check in (opens the client page with the client's private link)
@@ -101,6 +101,9 @@
   if (viewFromHash()) window.addEventListener("load", function () { open(viewFromHash(), false); });
 
   // ---- Left page: booking request ----
+  // Sent to her dashboard, which adds the person to her client list (Clients > Enquiry).
+  var ENQUIRY_URL = "https://admin.shannenlee.ca/.netlify/functions/enquiry";
+  var FORMS_URL = "https://admin.shannenlee.ca/forms.html"; // Netlify Forms: emails hello@shannenlee.ca
   var bookForm = book.querySelector(".book__form");
   if (bookForm) {
     bookForm.addEventListener("submit", function (e) {
@@ -111,9 +114,15 @@
       var label = btn.textContent;
       btn.disabled = true;
       btn.textContent = "Sending…";
-      fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body })
-        .then(function (r) {
-          if (!r.ok) throw new Error("not sent");
+      // Two copies: one into her client list (dashboard), one as an email alert (Netlify Forms).
+      var toList = fetch(ENQUIRY_URL, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body })
+        .then(function (r) { if (!r.ok) throw new Error("not sent"); return true; });
+      var toEmail = fetch(FORMS_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body })
+        .then(function () { return true; });
+      Promise.all([toList.catch(function () { return false; }), toEmail.catch(function () { return false; })])
+        .then(function (res) {
+          // Only say thanks when it reached her client list; the email copy is just an extra alert.
+          if (!res[0]) throw new Error("not sent");
           bookForm.innerHTML = '<p class="book__thanks">Thank you. Your story is on my desk, and I\'ll write back within two business days.</p>';
         })
         .catch(function () {
@@ -140,7 +149,7 @@
       var url = "";
       if (/^https?:\/\//i.test(raw) && /#k=/.test(raw)) url = raw;            // whole link pasted
       else if (/^#?k=/.test(raw) && base) url = base + (raw.charAt(0) === "#" ? raw : "#" + raw);
-      else if (/^[A-Za-z0-9_-]{16,}$/.test(raw) && base) url = base + "#k=" + raw; // just the code
+      else if (/^[A-Za-z0-9_-]{12,}$/.test(raw) && base) url = base + "#k=" + raw; // just the code
       if (!url) { err.hidden = false; return; }
       err.hidden = true;
       location.href = url;

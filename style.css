@@ -42,9 +42,9 @@ a { color: inherit; }
 /* Small tracked capitals, used for labels everywhere */
 .kicker, .nav, .availability, .button, .book__form label, .book__checkin label, .sample__type, .quote figcaption {
   font-family: var(--sans);
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 500;
-  letter-spacing: 0.32em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
 }
 .kicker { margin: 0 0 18px; color: var(--taupe-night); }
@@ -148,8 +148,8 @@ a { color: inherit; }
 .quote blockquote::after { content: "\201D"; }
 .quote figcaption { margin-top: 26px; color: var(--taupe); }
 .quote__business::before { content: " — "; }
-/* Hide the band until Shannen adds her first testimonial (it always shows in the editor) */
-html:not(.is-editing) .quotes:not(:has([data-scope])) { display: none; }
+/* Hide the band only when it has no testimonials AND no heading (it always shows in the editor) */
+html:not(.is-editing) .quotes:not(:has([data-scope])):has(> .kicker:empty) { display: none; }
 
 .contact { padding-top: 130px; }
 .contact__title { margin: 0; font-family: var(--serif); font-weight: 500; font-size: clamp(56px, 8.6vw, 110px); line-height: 0.95; }
@@ -160,7 +160,9 @@ html:not(.is-editing) .quotes:not(:has([data-scope])) { display: none; }
 
 .footer { padding: 40px 24px 70px; border-top: 1px solid var(--line-night); }
 .footer__name { width: 220px; height: auto; margin: 0 auto; }
-.footer p { margin: 14px 0 0; font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--taupe-night); }
+.footer__small { margin-top: 1.25rem; font-size: .8rem; letter-spacing: .08em; opacity: .75; }
+.footer__small a { color: inherit; }
+.footer p { margin: 14px 0 0; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: var(--taupe-night); }
 
 /* ================= YOUR STORY: the book ================= */
 .book { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 24px; perspective: 2200px; }
@@ -194,7 +196,7 @@ html:not(.is-editing) .quotes:not(:has([data-scope])) { display: none; }
 .book__intro { margin: 18px 0 0; font-size: 16px; color: #3b3632; }
 .book .availability { margin-top: 14px; }
 .book__form, .book__checkin { display: grid; gap: 18px; margin-top: 30px; }
-.book__form label, .book__checkin label { display: grid; gap: 6px; letter-spacing: .26em; }
+.book__form label, .book__checkin label { display: grid; gap: 6px; letter-spacing: .18em; }
 .book input, .book select, .book textarea {
   width: 100%; border: 0; border-bottom: 1px solid var(--ink); background: transparent;
   padding: 8px 0; font: 17px/1.4 var(--sans); letter-spacing: 0; text-transform: none; color: var(--ink); border-radius: 0;
@@ -212,7 +214,7 @@ html:not(.is-editing) .quotes:not(:has([data-scope])) { display: none; }
   border: 0; background: none; font: 300 34px/1 var(--serif); color: var(--ink); cursor: pointer;
 }
 
-/* --- Langhston's drawn book: the first thing you see when it opens --- */
+/* --- Jordan's drawn book: the first thing you see when it opens --- */
 .book__cover {
   position: relative; width: min(980px, 100%, 140vh); text-align: center; outline: none;
   transform: scale(.86) rotate(-3deg); opacity: 0;
@@ -244,7 +246,7 @@ html:not(.is-editing) .quotes:not(:has([data-scope])) { display: none; }
 .book[data-view="book"] .book__page--right, .book[data-view="check"] .book__page--left { display: none; }
 .book__back {
   position: absolute; top: 20px; left: 26px; z-index: 2; border: 0; background: none; cursor: pointer; padding: 6px 0;
-  font: 400 11px/1 var(--sans); letter-spacing: .26em; text-transform: uppercase; color: var(--taupe);
+  font: 400 14px/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--taupe);
 }
 .book__back:hover { color: var(--ink); }
 
