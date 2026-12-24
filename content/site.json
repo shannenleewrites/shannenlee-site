@@ -96,9 +96,9 @@
     "bookSend": "Send my story",
     "checkKicker": "Page two",
     "checkTitle": "See your story",
-    "checkIntro": "Already working together? Paste the private link from my email to see where your project is, find your files, and say yes to the next step.",
+    "checkIntro": "Already working together? Type the login code from my email to see where your project is, find your files, and say yes to the next step.",
     "checkButton": "Open my story",
-    "checkHelp": "Lost your link? Email me and I'll send it again.",
+    "checkHelp": "Lost your code? Email me and I'll send it again.",
     "portalUrl": "https://admin.shannenlee.ca/portal/"
   },
   "footer": {
